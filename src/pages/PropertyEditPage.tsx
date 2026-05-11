@@ -33,25 +33,41 @@ const PropertyEditPage: React.FC = () => {
   };
 
   if (!property && !loading) {
-    return <div className="text-center py-20">Property not found.</div>;
+    return (
+      <div className="flex flex-col items-center justify-center py-32 space-y-4">
+        <span className="text-6xl">🔍</span>
+        <h3 className="text-xl font-bold text-gray-900">Property not found</h3>
+        <button onClick={() => navigate('/properties')} className="btn-secondary">Back to Listings</button>
+      </div>
+    );
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-4">
-        <button onClick={() => navigate(-1)} className="text-gray-600 hover:text-black">
-          ← Back
+    <div className="space-y-10 max-w-2xl mx-auto">
+      <header className="flex flex-col gap-4">
+        <button 
+          onClick={() => navigate(-1)} 
+          className="w-10 h-10 flex items-center justify-center rounded-full bg-white border border-gray-100 text-gray-400 hover:text-black hover:border-gray-200 transition-all shadow-sm"
+        >
+          ←
         </button>
-        <h2 className="text-2xl font-bold text-gray-900">Edit Property</h2>
-      </div>
+        <div>
+          <h1 className="text-4xl font-black text-gray-900 tracking-tight">Edit Listing</h1>
+          <p className="text-gray-500 mt-2 font-medium text-lg">Update the information for <span className="text-black font-bold">"{property?.title}"</span></p>
+        </div>
+      </header>
 
-      {error && <div className="bg-red-50 text-red-700 p-4 rounded-lg border border-red-200 max-w-2xl">{error}</div>}
+      {error && (
+        <div className="bg-red-50 text-red-700 p-6 rounded-2xl border border-red-100 font-bold animate-in fade-in slide-in-from-top-4">
+          ⚠️ {error}
+        </div>
+      )}
 
       {property && (
         <PropertyForm 
           initialData={{
             title: property.title,
-            description: property.description || undefined,
+            description: property.description || '',
             location: property.location,
             price: property.price,
           }} 

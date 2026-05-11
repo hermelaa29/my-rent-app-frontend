@@ -10,59 +10,77 @@ const ContractsPage: React.FC = () => {
   }, [fetchContracts]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
+    <div className="space-y-10 max-w-7xl mx-auto">
+      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Contracts</h2>
-          <p className="text-gray-600">Overview of all rental agreements.</p>
+          <h1 className="text-4xl font-black text-gray-900 tracking-tight">Lease Agreements</h1>
+          <p className="text-gray-500 mt-2 font-medium">Monitor active, pending, and historical rental contracts.</p>
         </div>
-        <Link to="/contracts/new" className="bg-black text-white px-4 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors">
-          + New Contract
+        <Link to="/contracts/new" className="btn-primary flex items-center gap-2 px-6">
+          <span>+</span> New Agreement
         </Link>
-      </div>
+      </header>
 
-      {error && <div className="bg-red-50 text-red-700 p-4 rounded-lg border border-red-200">{error}</div>}
+      {error && (
+        <div className="bg-red-50 text-red-700 p-6 rounded-2xl border border-red-100 font-bold animate-in fade-in slide-in-from-top-4">
+          ⚠️ {error}
+        </div>
+      )}
 
-      <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="card overflow-hidden">
         {loading && contracts.length === 0 ? (
-          <div className="h-64 bg-gray-50 animate-pulse"></div>
+          <div className="h-64 bg-gray-50/50 animate-pulse"></div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <thead className="bg-gray-50 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                <tr>
-                  <th className="px-6 py-3">Property</th>
-                  <th className="px-6 py-3">Tenant</th>
-                  <th className="px-6 py-3">Amount</th>
-                  <th className="px-6 py-3">Start</th>
-                  <th className="px-6 py-3">End</th>
-                  <th className="px-6 py-3">Status</th>
-                  <th className="px-6 py-3">Actions</th>
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-gray-50/50 text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">
+                  <th className="px-8 py-4">Property & Tenant</th>
+                  <th className="px-8 py-4">Financials</th>
+                  <th className="px-8 py-4">Term Duration</th>
+                  <th className="px-8 py-4">Status</th>
+                  <th className="px-8 py-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 text-sm">
+              <tbody className="text-sm">
                 {contracts.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-6 py-10 text-center text-gray-500">No contracts found.</td>
+                    <td colSpan={5} className="px-8 py-20 text-center">
+                      <p className="text-gray-400 font-medium italic">No contracts found in the system.</p>
+                    </td>
                   </tr>
                 ) : (
                   contracts.map((contract) => (
-                    <tr key={contract.id} className="hover:bg-gray-50 transition-colors">
-                      <td className="px-6 py-4 font-medium text-gray-900">{contract.property?.title || 'Unknown'}</td>
-                      <td className="px-6 py-4 text-gray-600">{contract.lessee?.name || 'Unknown'}</td>
-                      <td className="px-6 py-4 text-gray-900 font-bold">${contract.rentAmount.toLocaleString()}</td>
-                      <td className="px-6 py-4 text-gray-500">{new Date(contract.startDate).toLocaleDateString()}</td>
-                      <td className="px-6 py-4 text-gray-500">{contract.endDate ? new Date(contract.endDate).toLocaleDateString() : '—'}</td>
-                      <td className="px-6 py-4">
-                        <span className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase ${
-                          contract.status === 'ACTIVE' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                    <tr key={contract.id} className="group hover:bg-gray-50/80 transition-colors border-t border-gray-50">
+                      <td className="px-8 py-5">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-xl shadow-sm">🏢</div>
+                          <div>
+                            <p className="font-bold text-gray-900">{contract.property?.title || 'Unknown'}</p>
+                            <p className="text-[11px] text-gray-500 font-medium">{contract.lessee?.name || 'Unknown'}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-8 py-5">
+                        <p className="font-black text-gray-900">${contract.rentAmount.toLocaleString()}</p>
+                        <p className="text-[10px] text-gray-400 font-bold uppercase">Monthly Base</p>
+                      </td>
+                      <td className="px-8 py-5">
+                        <p className="font-bold text-gray-700">{new Date(contract.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p>
+                        <p className="text-[10px] text-gray-400 font-bold uppercase">
+                          to {contract.endDate ? new Date(contract.endDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Indefinite'}
+                        </p>
+                      </td>
+                      <td className="px-8 py-5">
+                        <span className={`px-2 py-1 rounded-md text-[10px] font-black uppercase tracking-tighter ${
+                          contract.status === 'ACTIVE' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
                         }`}>
                           {contract.status}
                         </span>
                       </td>
-                      <td className="px-6 py-4">
-                        <Link to={`/contracts/${contract.id}`} className="text-black font-bold hover:underline">
-                          View Details
+                      <td className="px-8 py-5 text-right">
+                        <Link to={`/contracts/${contract.id}`} className="text-xs font-bold text-black hover:underline uppercase tracking-widest transition-all">
+                          View Details →
                         </Link>
                       </td>
                     </tr>

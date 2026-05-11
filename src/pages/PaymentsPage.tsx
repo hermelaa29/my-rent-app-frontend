@@ -12,8 +12,9 @@ const PaymentsPage: React.FC = () => {
   }, [fetchLessorPayments, fetchSummary, page]);
 
   const getStatusDisplay = (p: Payment) => {
-    if (p.status === 'APPROVED') return { label: 'PAID', color: 'bg-green-100 text-green-800' };
+    if (p.status === 'APPROVED' || p.status === 'PAID') return { label: 'PAID', color: 'bg-green-100 text-green-800' };
     if (p.status === 'REJECTED') return { label: 'REJECTED', color: 'bg-red-100 text-red-800' };
+
     if (p.status === 'LATE') return { label: 'LATE', color: 'bg-red-100 text-red-800 font-bold' };
     return { label: 'PENDING', color: 'bg-yellow-100 text-yellow-800' };
   };

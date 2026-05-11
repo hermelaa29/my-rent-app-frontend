@@ -18,6 +18,10 @@ import NotificationsPage from '../pages/NotificationsPage';
 import MyContractPage from '../pages/MyContractPage';
 import TenantActivatePage from '../pages/TenantActivatePage';
 import TenantSetPasswordPage from '../pages/TenantSetPasswordPage';
+import SignupPage from '../pages/SignupPage';
+import TenantSignupPage from '../pages/TenantSignupPage';
+import PaymentSuccessPage from '../pages/PaymentSuccessPage';
+
 import NotFoundPage from '../pages/NotFoundPage';
 import ProtectedRoute from './ProtectedRoute';
 
@@ -25,8 +29,12 @@ const AppRoutes: React.FC = () => {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route path="/tenant/signup" element={<TenantSignupPage />} />
+
       <Route path="/tenant/activate/:token" element={<TenantActivatePage />} />
       <Route path="/tenant/set-password" element={<TenantSetPasswordPage />} />
+
       
       {/* Protected Shared Routes */}
       <Route element={<ProtectedRoute />}>
@@ -53,7 +61,9 @@ const AppRoutes: React.FC = () => {
           {/* LESSEE Only Routes */}
           <Route element={<ProtectedRoute allowedRoles={['LESSEE']} />}>
             <Route path="my-contract" element={<MyContractPage />} />
+            <Route path="payments/success" element={<PaymentSuccessPage />} />
           </Route>
+
         </Route>
       </Route>
 

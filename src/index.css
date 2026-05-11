@@ -1,1 +1,61 @@
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --bg-primary: #f8f9fa;
+  --text-primary: #2d3436;
+  --accent: #1f2937;
+}
+
+@theme {
+  --color-black: var(--text-primary);
+  --color-gray-900: var(--text-primary);
+  --color-gray-800: #3b444b;
+}
+
+
+body {
+  @apply antialiased text-[var(--text-primary)] bg-[var(--bg-primary)];
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+@layer components {
+  .btn-primary {
+    @apply px-5 py-3 bg-[var(--text-primary)] text-[var(--bg-primary)] rounded-2xl font-bold transition-all duration-300 hover:opacity-90 hover:shadow-lg hover:shadow-black/5 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  
+  .btn-secondary {
+    @apply px-5 py-3 bg-white text-[var(--text-primary)] border border-gray-200 rounded-2xl font-bold transition-all duration-300 hover:bg-gray-50 hover:border-gray-300 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .card {
+    @apply bg-white rounded-[2rem] border border-gray-200/50 shadow-[0_8px_30px_rgb(0,0,0,0.02)] overflow-hidden transition-all duration-500 hover:shadow-[0_20px_50px_rgb(0,0,0,0.05)] hover:-translate-y-1;
+  }
+
+  .input-field {
+    @apply w-full px-5 py-4 bg-white border border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-gray-100 focus:border-gray-300 transition-all duration-300 font-medium;
+  }
+
+
+  .page-transition {
+    @apply animate-in fade-in slide-in-from-bottom-2 duration-700 ease-out;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}

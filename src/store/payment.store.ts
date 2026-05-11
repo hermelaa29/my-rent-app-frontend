@@ -5,7 +5,8 @@ export interface Payment {
   id: string;
   amount: number;
   method: 'CASH' | 'CHAPA' | 'OTHER';
-  status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'LATE';
+  status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'LATE' | 'PAID';
+
   month: number;
   year: number;
   contractId: string;
@@ -39,7 +40,9 @@ interface PaymentState {
   fetchLessorPayments: (page?: number, limit?: number) => Promise<void>;
   fetchSummary: () => Promise<void>;
   createPayment: (payload: any) => Promise<void>;
+  initChapaPayment: (payload: any) => Promise<string>;
   approvePayment: (paymentId: string) => Promise<void>;
+
   rejectPayment: (paymentId: string) => Promise<void>;
 }
 
@@ -87,6 +90,19 @@ export const usePaymentStore = create<PaymentState>((set) => ({
       throw err;
     }
   },
+  initChapaPayment: async (payload: any) => {
+    set({ loading: true, error: null });
+    try {
+      const response = await api.post('/payments/chapa/init', payload);
+      set({ loading: false });
+      return response.data.data.checkoutUrl;
+    } catch (err: any) {
+      const message = err.response?.data?.error?.message || 'Failed to initialize Chapa payment';
+      set({ error: message, loading: false });
+      throw err;
+    }
+  },
+
   approvePayment: async (paymentId: string) => {
     set({ loading: true, error: null });
     try {

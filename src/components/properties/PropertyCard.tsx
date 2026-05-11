@@ -20,47 +20,72 @@ const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden flex flex-col">
-      <div className="p-4 flex-1">
-        <div className="flex justify-between items-start mb-2">
-          <h3 className="text-lg font-bold text-gray-900">{property.title}</h3>
-          <span className={`px-2 py-1 text-xs font-semibold rounded-full ${property.isAvailable ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
-            {property.isAvailable ? 'Available' : 'Unavailable'}
+    <div className="card group flex flex-col h-full hover:-translate-y-1 transition-all duration-300">
+      <div className="relative h-48 bg-gray-100 flex items-center justify-center overflow-hidden">
+        <div className="text-6xl group-hover:scale-110 transition-transform duration-500 opacity-20">🏘️</div>
+        <div className="absolute top-4 right-4">
+          <span className={`px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-lg shadow-sm border ${
+            property.isAvailable 
+              ? 'bg-green-500 text-white border-green-400' 
+              : 'bg-red-500 text-white border-red-400'
+          }`}>
+            {property.isAvailable ? 'Available' : 'Occupied'}
           </span>
         </div>
-        <p className="text-sm text-gray-600 mb-4 line-clamp-2">{property.description || 'No description provided.'}</p>
-        <div className="flex items-center text-sm text-gray-500 mb-2">
-          <span className="mr-2">📍 {property.location}</span>
-        </div>
-        <div className="text-xl font-bold text-gray-900">${property.price.toLocaleString()} / month</div>
       </div>
-      <div className="bg-gray-50 p-4 flex flex-wrap gap-2">
-        <Link to={`/properties/${property.id}/edit`} className="flex-1 text-center bg-white border border-gray-300 py-2 rounded text-sm font-medium hover:bg-gray-50">
-          Edit
-        </Link>
-        {property.isAvailable && (
-          <Link to={`/contracts/new?propertyId=${property.id}`} className="flex-1 text-center bg-black text-white py-2 rounded text-sm font-medium hover:bg-gray-800">
-            Create Contract
+      
+      <div className="p-6 flex-1 flex flex-col">
+        <div className="mb-4">
+          <h3 className="text-xl font-black text-[#171717] group-hover:text-[#171717] transition-colors mb-1 truncate">
+            {property.title}
+          </h3>
+          <p className="text-sm font-bold text-gray-400 flex items-center gap-1">
+            <span>📍</span> {property.location}
+          </p>
+        </div>
+        
+        <p className="text-sm text-gray-500 font-medium line-clamp-2 mb-6 flex-1 italic">
+          {property.description || 'No description provided for this premium property.'}
+        </p>
+        
+        <div className="flex items-end justify-between mt-auto pt-4 border-t border-gray-50">
+          <div>
+            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Monthly Rent</p>
+            <p className="text-2xl font-black text-[#171717]">${property.price.toLocaleString()}</p>
+          </div>
+          <div className="flex gap-2">
+            <Link 
+              to={`/properties/${property.id}/edit`} 
+              className="p-2.5 rounded-xl bg-gray-50 text-gray-600 hover:bg-gray-100 transition-colors border border-gray-100"
+              title="Edit Property"
+            >
+              ✏️
+            </Link>
+            <button 
+              onClick={handleDelete}
+              disabled={!property.isAvailable}
+              className="p-2.5 rounded-xl bg-red-50 text-red-500 hover:bg-red-100 transition-colors border border-red-50 disabled:opacity-20"
+              title="Delete Property"
+            >
+              🗑️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-6 pb-6 pt-2">
+        {property.isAvailable ? (
+          <Link to={`/contracts/new?propertyId=${property.id}`} className="btn-primary w-full flex items-center justify-center gap-2 py-3">
+            Initiate Lease Agreement <span>→</span>
           </Link>
+        ) : (
+          <button 
+            onClick={() => toggleAvailability(property.id)}
+            className="btn-secondary w-full py-3 text-xs uppercase tracking-widest font-black"
+          >
+            Mark as Available
+          </button>
         )}
-        <button 
-          onClick={() => toggleAvailability(property.id)}
-          className="flex-1 bg-white border border-gray-300 py-2 rounded text-sm font-medium hover:bg-gray-50"
-        >
-          {property.isAvailable ? 'Deactivate' : 'Activate'}
-        </button>
-        <button 
-          onClick={handleDelete}
-          disabled={!property.isAvailable}
-          className={`px-3 py-2 rounded text-sm font-medium transition-colors ${
-            property.isAvailable 
-              ? 'bg-white border border-red-300 text-red-600 hover:bg-red-50' 
-              : 'bg-gray-100 border border-gray-200 text-gray-400 cursor-not-allowed'
-          }`}
-          title={!property.isAvailable ? "Cannot delete property under active contract" : "Delete Property"}
-        >
-          🗑️
-        </button>
       </div>
     </div>
   );
